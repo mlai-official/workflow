@@ -12,7 +12,6 @@
 <p align="center">
   <a href="https://ml.ai/workflows">Browse on ml.ai</a> &nbsp;·&nbsp;
   <a href="#workflows">Workflows</a> &nbsp;·&nbsp;
-  <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp;
   <a href="https://code.ml.ai">Open ML.ai</a>
 </p>
@@ -64,7 +63,6 @@ workflows/<name>/
   PROMPT.md    the exact prompt and its Try it in ML.ai link
   starter/     a small TypeScript project to try it on
 registry.json  every workflow with its prompt and Try it link, for sites and scripts
-ROADMAP.md     what is planned next
 scripts/       check-starters.sh
 ```
 
@@ -81,7 +79,7 @@ bash scripts/check-starters.sh
 
 ## Contributing
 
-Workflows are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: run it for real in ML.ai Code, write down the real result, and ship a starter so anyone can repeat it. Looking for an idea? See the [roadmap](ROADMAP.md), or [suggest a workflow](https://github.com/mlai-official/workflow/issues/new?template=new-workflow.md).
+Workflows are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: run it for real in ML.ai Code, write down the real result, and ship a starter so anyone can repeat it. Have an idea? [Suggest a workflow](https://github.com/mlai-official/workflow/issues/new?template=new-workflow.md).
 
 Found a problem with a workflow? [Tell us](https://github.com/mlai-official/workflow/issues/new?template=workflow-problem.md).
 

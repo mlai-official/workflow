@@ -2,7 +2,7 @@
 
 A workflow belongs here when it was run for real in ML.ai Code and the result is written down. Estimates and guesses stay out.
 
-Looking for something to write? The [roadmap](ROADMAP.md) lists what is planned. Open an issue to claim one so two people do not run the same workflow.
+Have an idea? Open an issue first so two people do not run the same workflow.
 
 ## What a workflow needs
 
