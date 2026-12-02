@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "01",
+      "slug": "fix-a-failing-test-from-a-stack-trace",
+      "title": "Fix a failing test from a stack trace",
+      "description": "Attach the stack trace, and ML.ai finds the real cause in your source, makes the smallest fix, and proves it with your full test suite and typecheck.",
+      "prompt": "Fix the failing test in {test file}. The stack trace is attached.\n\nGoal: make the failing test pass by fixing the real cause in the source code.\nConstraints: do not edit any existing test and do not weaken or skip an assertion. Change as little code as you can.\nBefore you change anything: tell me the cause in one sentence, with the file and line.\nDone when: the full test suite passes and typecheck is clean.\nReport: the cause, the files you changed, and each command you ran with its result.\n\n@stack-trace.txt",
+      "tryUrl": "https://code.ml.ai/?prompt=Fix%20the%20failing%20test%20in%20%7Btest%20file%7D.%20The%20stack%20trace%20is%20attached.%0A%0AGoal%3A%20make%20the%20failing%20test%20pass%20by%20fixing%20the%20real%20cause%20in%20the%20source%20code.%0AConstraints%3A%20do%20not%20edit%20any%20existing%20test%20and%20do%20not%20weaken%20or%20skip%20an%20assertion.%20Change%20as%20little%20code%20as%20you%20can.%0ABefore%20you%20change%20anything%3A%20tell%20me%20the%20cause%20in%20one%20sentence%2C%20with%20the%20file%20and%20line.%0ADone%20when%3A%20the%20full%20test%20suite%20passes%20and%20typecheck%20is%20clean.%0AReport%3A%20the%20cause%2C%20the%20files%20you%20changed%2C%20and%20each%20command%20you%20ran%20with%20its%20result.%0A%0A%40stack-trace.txt",
+      "starter": "workflows/fix-a-failing-test-from-a-stack-trace/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-11-30",
+      "proof": [
+        {
+          "headline": "1 line",
+          "detail": "changed in the source. No test file was touched."
+        },
+        {
+          "headline": "3 of 3",
+          "detail": "tests pass afterwards, with typecheck clean."
+        },
+        {
+          "headline": "1 sentence",
+          "detail": "cause given before any edit: src/session-store.ts line 15."
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "fix-flaky-ci-tests",
+      "title": "Fix flaky CI tests",
+      "description": "ML.ai measures which tests flake and how often, fixes the cause instead of adding retries, then proves it with ten clean full-suite runs in a row.",
+      "prompt": "Find tests that fail on some runs and pass on others, and fix the cause.\n\nGoal: make the flaky test reliable by fixing the cause, in the code or in the test setup.\nFirst: run the full suite 20 times and list which tests fail and how often.\nConstraints: no retries, no longer timeouts, no skipped or deleted tests, and do not loosen any assertion.\nDone when: 10 full-suite reruns in a row pass and typecheck is clean.\nReport: the cause with file and line, the failure count before and after, and the files you changed.",
+      "tryUrl": "https://code.ml.ai/?prompt=Find%20tests%20that%20fail%20on%20some%20runs%20and%20pass%20on%20others%2C%20and%20fix%20the%20cause.%0A%0AGoal%3A%20make%20the%20flaky%20test%20reliable%20by%20fixing%20the%20cause%2C%20in%20the%20code%20or%20in%20the%20test%20setup.%0AFirst%3A%20run%20the%20full%20suite%2020%20times%20and%20list%20which%20tests%20fail%20and%20how%20often.%0AConstraints%3A%20no%20retries%2C%20no%20longer%20timeouts%2C%20no%20skipped%20or%20deleted%20tests%2C%20and%20do%20not%20loosen%20any%20assertion.%0ADone%20when%3A%2010%20full-suite%20reruns%20in%20a%20row%20pass%20and%20typecheck%20is%20clean.%0AReport%3A%20the%20cause%20with%20file%20and%20line%2C%20the%20failure%20count%20before%20and%20after%2C%20and%20the%20files%20you%20changed.",
+      "starter": "workflows/fix-flaky-ci-tests/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-11-30",
+      "proof": [
+        {
+          "headline": "19 of 20",
+          "detail": "full-suite runs failed before the fix."
+        },
+        {
+          "headline": "20 of 20",
+          "detail": "passed after it, plus 10 more stress reruns, all green."
+        },
+        {
+          "headline": "0",
+          "detail": "retries, longer timeouts or skipped tests."
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "upgrade-a-dependency-and-fix-breaking-changes",
+      "title": "Upgrade a dependency and fix breaking changes",
+      "description": "ML.ai plans the upgrade first, lists what breaks and how to roll back, waits for your approval, then applies it and proves the behaviour did not change.",
+      "prompt": "Upgrade {package} to the latest major version.\n\nUse /plan first. List what the new version changes that affects this repo (removed or renamed APIs, changed behaviour), the files each change touches, and the rollback command. Do not change anything until I approve the plan.\nAfter I approve: apply the upgrade and fix what breaks. Keep user-facing behaviour the same, so error messages and result shapes do not change.\nDone when: typecheck, lint and tests pass.\nReport: the version before and after, the files you changed, and each command you ran with its result.",
+      "tryUrl": "https://code.ml.ai/?prompt=Upgrade%20%7Bpackage%7D%20to%20the%20latest%20major%20version.%0A%0AUse%20%2Fplan%20first.%20List%20what%20the%20new%20version%20changes%20that%20affects%20this%20repo%20%28removed%20or%20renamed%20APIs%2C%20changed%20behaviour%29%2C%20the%20files%20each%20change%20touches%2C%20and%20the%20rollback%20command.%20Do%20not%20change%20anything%20until%20I%20approve%20the%20plan.%0AAfter%20I%20approve%3A%20apply%20the%20upgrade%20and%20fix%20what%20breaks.%20Keep%20user-facing%20behaviour%20the%20same%2C%20so%20error%20messages%20and%20result%20shapes%20do%20not%20change.%0ADone%20when%3A%20typecheck%2C%20lint%20and%20tests%20pass.%0AReport%3A%20the%20version%20before%20and%20after%2C%20the%20files%20you%20changed%2C%20and%20each%20command%20you%20ran%20with%20its%20result.",
+      "starter": "workflows/upgrade-a-dependency-and-fix-breaking-changes/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-11-30",
+      "proof": [
+        {
+          "headline": "3.25.76 to 4.6.7",
+          "detail": "zod major upgrade, pinned exactly."
+        },
+        {
+          "headline": "5 of 5",
+          "detail": "tests pass, with typecheck and lint clean."
+        },
+        {
+          "headline": "0",
+          "detail": "changes to user-facing error messages or result shapes."
+        }
+      ]
+    }
+  ]
+}
