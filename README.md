@@ -14,18 +14,6 @@ Press **Try it in ML.ai** and [code.ml.ai](https://code.ml.ai) opens in your bro
 
 Every row was run in ML.ai Code, and each workflow's README says what happened line by line. Browse them as pages at [ml.ai/workflows](https://ml.ai/workflows).
 
-### Planned
-
-These are next. Each one is published only after it has been run for real. The full list, and what done will look like for each, is in [ROADMAP.md](ROADMAP.md).
-
-- Write tests for code that has none
-- Review a pull request before you merge
-- Fix a security finding from an audit or Dependabot alert
-- Understand a new codebase in an afternoon
-- Fix a failing CI run from its log
-
-Want one that is not on the list? [Suggest a workflow](https://github.com/mlai-official/workflow/issues/new?template=new-workflow.md).
-
 ## How a workflow works
 
 1. Open the workflow folder and press **Try it in ML.ai**, or copy `PROMPT.md`.
@@ -70,7 +58,7 @@ This installs each starter in a temporary copy and confirms it starts in the sta
 
 ## Contributing
 
-Workflows are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: run it for real in ML.ai Code, write down the real result, and ship a starter so anyone can repeat it.
+Workflows are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: run it for real in ML.ai Code, write down the real result, and ship a starter so anyone can repeat it. Looking for an idea? See the [roadmap](ROADMAP.md), or [suggest a workflow](https://github.com/mlai-official/workflow/issues/new?template=new-workflow.md).
 
 ## Security
 
