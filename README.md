@@ -6,7 +6,6 @@
 </p>
 
 <p align="center">
-  <b>Tested prompts you can run in one click.</b><br>
   Every workflow comes with a starter project and the result of a real run.
 </p>
 
