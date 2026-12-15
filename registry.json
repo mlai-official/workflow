@@ -75,6 +75,81 @@
           "detail": "changes to user-facing error messages or result shapes."
         }
       ]
+    },
+    {
+      "id": "04",
+      "slug": "review-uncommitted-changes-before-a-pr",
+      "title": "Review uncommitted changes before a PR",
+      "description": "ML.ai reads your git diff like a reviewer and returns bugs, missing tests and risky changes with file and line, then a merge verdict.",
+      "prompt": "Goal: Run /review deep on the uncommitted changes in {folder}, as if they were about to go into a pull request.\nConstraints: Review only, do not edit any file. Use git diff to see the changes. You may run npm ci, the tests and the typecheck to check your findings.\nDone when: every bug, missing test and risky change names a file and line, and you showed how you confirmed it.\nReport: three lists (bugs, missing tests, risky changes), most serious first, then whether you would merge it.",
+      "tryUrl": "https://code.ml.ai/?prompt=Goal%3A%20Run%20%2Freview%20deep%20on%20the%20uncommitted%20changes%20in%20%7Bfolder%7D%2C%20as%20if%20they%20were%20about%20to%20go%20into%20a%20pull%20request.%0AConstraints%3A%20Review%20only%2C%20do%20not%20edit%20any%20file.%20Use%20git%20diff%20to%20see%20the%20changes.%20You%20may%20run%20npm%20ci%2C%20the%20tests%20and%20the%20typecheck%20to%20check%20your%20findings.%0ADone%20when%3A%20every%20bug%2C%20missing%20test%20and%20risky%20change%20names%20a%20file%20and%20line%2C%20and%20you%20showed%20how%20you%20confirmed%20it.%0AReport%3A%20three%20lists%20%28bugs%2C%20missing%20tests%2C%20risky%20changes%29%2C%20most%20serious%20first%2C%20then%20whether%20you%20would%20merge%20it.",
+      "starter": "workflows/review-uncommitted-changes-before-a-pr/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-12-15",
+      "proof": [
+        {
+          "headline": "5",
+          "detail": "bugs found, each with file and line."
+        },
+        {
+          "headline": "Page 1 of 12",
+          "detail": "orders returns the 2 oldest, traced from the code."
+        },
+        {
+          "headline": "0",
+          "detail": "files edited. Verdict: do not merge."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "run-a-security-scan-on-the-whole-repository",
+      "title": "Run a security scan on the whole repository",
+      "description": "ML.ai reviews every file and returns each security finding with file, line, severity and a fix, plus what it checked and found safe.",
+      "prompt": "Goal: Run /security-review on the whole {repository} repository.\nConstraints: Report only. Do not edit source files. Installing dependencies with npm ci is fine.\nDone when: every finding names a file, a line, a severity and a fix, and you confirmed it by reading the code.\nReport: findings sorted by severity, then anything you checked and found safe.",
+      "tryUrl": "https://code.ml.ai/?prompt=Goal%3A%20Run%20%2Fsecurity-review%20on%20the%20whole%20%7Brepository%7D%20repository.%0AConstraints%3A%20Report%20only.%20Do%20not%20edit%20source%20files.%20Installing%20dependencies%20with%20npm%20ci%20is%20fine.%0ADone%20when%3A%20every%20finding%20names%20a%20file%2C%20a%20line%2C%20a%20severity%20and%20a%20fix%2C%20and%20you%20confirmed%20it%20by%20reading%20the%20code.%0AReport%3A%20findings%20sorted%20by%20severity%2C%20then%20anything%20you%20checked%20and%20found%20safe.",
+      "starter": "workflows/run-a-security-scan-on-the-whole-repository/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-12-15",
+      "proof": [
+        {
+          "headline": "13",
+          "detail": "findings, each with a file, a line, a severity and a fix."
+        },
+        {
+          "headline": "1 critical, 3 high",
+          "detail": "SQL injection, path traversal, a hardcoded secret and a delete with no owner check."
+        },
+        {
+          "headline": "0",
+          "detail": "files edited. The search injection was reproduced in memory and returned another user's note."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "write-agents-md-for-a-new-repository",
+      "title": "Write AGENTS.md for a new repository",
+      "description": "ML.ai writes AGENTS.md from your real scripts and folder layout, then runs every command in it to prove each one works.",
+      "prompt": "Goal: Run /init in the {folder} folder and write AGENTS.md for this repository.\nConstraints: Only list build, test and lint commands that exist in package.json. Include the folder layout. Install dependencies with npm ci if you need them.\nDone when: every command written in AGENTS.md has been run and exits 0.\nReport: the exit code for each command and any command you had to correct.",
+      "tryUrl": "https://code.ml.ai/?prompt=Goal%3A%20Run%20%2Finit%20in%20the%20%7Bfolder%7D%20folder%20and%20write%20AGENTS.md%20for%20this%20repository.%0AConstraints%3A%20Only%20list%20build%2C%20test%20and%20lint%20commands%20that%20exist%20in%20package.json.%20Include%20the%20folder%20layout.%20Install%20dependencies%20with%20npm%20ci%20if%20you%20need%20them.%0ADone%20when%3A%20every%20command%20written%20in%20AGENTS.md%20has%20been%20run%20and%20exits%200.%0AReport%3A%20the%20exit%20code%20for%20each%20command%20and%20any%20command%20you%20had%20to%20correct.",
+      "starter": "workflows/write-agents-md-for-a-new-repository/starter",
+      "stack": "TypeScript",
+      "lastVerified": "2026-12-15",
+      "proof": [
+        {
+          "headline": "6 of 6",
+          "detail": "commands run, all exit 0: the 5 in AGENTS.md that can finish, plus the checker script."
+        },
+        {
+          "headline": "0",
+          "detail": "invented commands. The missing npm test script was not guessed."
+        },
+        {
+          "headline": "39 lines",
+          "detail": "in AGENTS.md: commands, what each does, and the folder layout."
+        }
+      ]
     }
   ]
 }
