@@ -83,6 +83,10 @@ Have an idea you have not run yet? [Suggest a workflow](https://github.com/mlai-
 
 See [SECURITY.md](SECURITY.md).
 
+## License
+
+[MIT](LICENSE). Copy the prompts and starter projects into your own work.
+
 ---
 
 <p align="center">
