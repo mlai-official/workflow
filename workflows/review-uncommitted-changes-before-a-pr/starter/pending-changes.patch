@@ -1,0 +1,62 @@
+diff --git a/history.test.ts b/history.test.ts
+new file mode 100644
+index 0000000..18b6992
+--- /dev/null
++++ b/history.test.ts
+@@ -0,0 +1,9 @@
++import { describe, expect, it } from "vitest";
++import { totalPages } from "./src/history";
++
++describe("history", () => {
++  it("counts pages", () => {
++    expect(totalPages(25, 10)).toBe(3);
++    expect(totalPages(0, 10)).toBe(1);
++  });
++});
+diff --git a/src/history.ts b/src/history.ts
+new file mode 100644
+index 0000000..c5aa233
+--- /dev/null
++++ b/src/history.ts
+@@ -0,0 +1,26 @@
++import { orderTotal, type Order } from "./orders";
++
++export interface HistoryPage {
++  page: number;
++  totalPages: number;
++  orders: { id: string; createdAt: string; total: number }[];
++}
++
++export function totalPages(count: number, pageSize: number): number {
++  return Math.max(1, Math.ceil(count / pageSize));
++}
++
++// Newest first. Pages start at 1.
++export function historyPage(orders: Order[], page: number, pageSize = 10): HistoryPage {
++  const sorted = orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
++  const start = page * pageSize;
++  return {
++    page,
++    totalPages: totalPages(orders.length, pageSize),
++    orders: sorted.slice(start, start + pageSize).map((o) => ({
++      id: o.id,
++      createdAt: o.createdAt,
++      total: orderTotal(o),
++    })),
++  };
++}
+diff --git a/src/orders.ts b/src/orders.ts
+index c65936e..131f281 100644
+--- a/src/orders.ts
++++ b/src/orders.ts
+@@ -11,8 +11,8 @@ export interface Order {
+ }
+ 
+ export function addLine(order: Order, line: OrderLine): Order {
+-  if (!Number.isInteger(line.quantity) || line.quantity <= 0) {
+-    throw new Error("quantity must be a positive whole number");
++  if (line.quantity === 0) {
++    throw new Error("quantity cannot be zero");
+   }
+   return { ...order, lines: [...order.lines, line] };
+ }
